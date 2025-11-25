@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Secure Insurance Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Top Header Container */
+        .top-header {
+            background-color: #600000;
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-item i {
+            color: #FFD700;
+        }
+        
+        .top-header-btn {
+            background-color: #FFD700;
+            color: #8B0000;
+            padding: 6px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .top-header-btn:hover {
+            background-color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background-color: #8B0000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .company-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        /* Drawer Menu */
+        .drawer-toggle {
+            display: none;
+        }
+        
+        .drawer-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .drawer-button:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .drawer-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: #8B0000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            padding: 80px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .drawer-toggle:checked ~ .drawer-menu {
+            right: 0;
+        }
+        
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .drawer-toggle:checked ~ .drawer-overlay {
+            display: block;
+        }
+        
+        .drawer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .drawer-item {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 12px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .drawer-item:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Phone number in drawer */
+        .drawer-phone {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .drawer-phone i {
+            color: #FFD700;
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: #FFD700;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: #FFD700;
+            font-weight: 600;
+        }
+        
+        /* Mission Section */
+        .mission {
+            padding: 80px 0;
+            background-color: white;
+            border-bottom: 3px solid #B22222;
+        }
+        
+        .mission-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .mission-text {
+            flex: 1;
+        }
+        
+        .mission-text h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #8B0000;
+            position: relative;
+        }
+        
+        .mission-text h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #FFD700;
+        }
+        
+        .mission-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .mission-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background-color: #FFD700;
+            border-radius: 0 0 0 100px;
+        }
+        
+        /* Support Section */
+        .support {
+            padding: 80px 0;
+            background-color: #8B0000;
+            text-align: center;
+            color: white;
+        }
+        
+        .support h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .support p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .support-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .support-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #FFD700;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .support-card h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .support-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .products h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #8B0000;
+            position: relative;
+        }
+        
+        .products h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #FFD700;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70px;
+            height: 70px;
+            background-color: #FFD700;
+            border-radius: 70px 0 0 0;
+        }
+        
+        .product-info {
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .product-info h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .product-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Brand Section */
+        .brand {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: #FFD700;
+        }
+        
+        .brand h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .brand p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .brand-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-width: 150px;
+            border-top: 3px solid #FFD700;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #600000;
+            color: #f0f0f0;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #FFD700;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #8B0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: #FFD700;
+            color: #8B0000;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #8B0000;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #FFD700;
+            color: #8B0000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #8B0000;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .mission-content {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .brand-stats {
+                gap: 30px;
+            }
+            
+            .support-card, .stat {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .company-name {
+                font-size: 1.2rem;
+            }
+            
+            .top-header-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header Container -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0975 230 5280</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>bhaby.autosecure@ggmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>584 Area A CAMARIN CALOOCAN CITY,Philippines,1428</span>
+                </div>
+            </div>
+        
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <!-- Replace with your logo image -->
+                    <img src="In.png" alt="Auto Secure Insurance Services Logo">
+                </div>
+                <div class="company-name">Auto Secure Insurance Services</div>
+            </div>
+            
+            <!-- Drawer Menu -->
+            <input type="checkbox" id="drawer-toggle" class="drawer-toggle">
+            <label for="drawer-toggle" class="drawer-button">
+                <i class="fas fa-bars"></i>
+            </label>
+            
+            <div class="drawer-menu">
+                <button class="drawer-close" onclick="document.getElementById('drawer-toggle').checked = false;">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                
+                  
+              <a href="home.html" class="drawer-item">Home</a>
+                <a href="contact.html" class="drawer-item">Contact</a>
+                <a href="aboutus.html" class="drawer-item">About Us</a>
+            </div>
+            
+            <div class="drawer-overlay" onclick="document.getElementById('drawer-toggle').checked = false;"></div>
+        </div>
+    </nav>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1>Auto Secure Insurance Services </h1>
+            <p>offers reliable, affordable, and customizable motorcar insurance solutions designed to give you complete peace of mind every time you’re on the road. With a wide range of comprehensive coverage options tailored to suit different driving needs, flexible payment plans that fit your budget, and a steadfast commitment to delivering fast, hassle-free service, Auto Secure ensures your vehicle —  and your safety — are always protected, , whether you’re commuting daily, embarking on long road trips, or simply enjoying a weekend drive.</p>
+            <a href="About Us" class="btn">Learn More</a>
+        </div>
+    </header>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="container">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Our Commitment</h2>
+                    <p>With decades of experience in our field, we've developed innovative solutions that improve lives and create lasting value for our communities.</p>
+                    <p>Our approach combines cutting-edge technology with time-tested methods to deliver results that exceed expectations.</p>
+                    <a href="aboutus" class="btn">Our Story</a>
+                </div>
+                <div class="mission-image">
+                    <div>
+                         <img src="image1.jpg" alt="Auto Secure Insurance Services Logo">
+                        <p>Protecting What Matters Most</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support">
+        <div class="container">
+            <h2>FAQ</h2>
+            <p>Auto Secure’s quick guide to understanding their comprehensive motorcar insurance solutions. </p>
+            <div class="support-cards">
+                <div class="support-card">
+                    <h3>Q:Can i use the soft copy of the insurance policy when filing a claim, or do i need a hard copy?</h3>
+                    <p>ANSWER: When filing a claim. it's fine to provide soft copy. Usually, forwarding requirements through email suffices. As long as your ploicy has a policy number and is verified by the Insurance, It is valid</p>
+                </div>
+                <div class="support-card">
+                    <h3>Q:It is possible to claim minor damages to the unit, even those incurred while parked?</h3>
+                    <p>ANSWER: Yes, you can definitely claim any accident-related damages, including self-inflicted accidents, through insurance.</p>
+                </div>
+                <div class="support-card">
+                    <h3>Q: Why is the Insurance Company strict about late filing of claims?</h3>
+                    <p>ANSWER: The Insurance Company enforces strict policies on late filing of claims to prevent fraudulent claims. It is crucial to submit claims early. Allowing them time to gather necessary evidence. Some claims may require CCTV footage, and delayed filings may hinder the Insurance Company's ability to recover the necessary information.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2>Our Product Line</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-heartbeat" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Life Protection</h3>
+                        <p>Comprehensive coverage plans designed to protect what matters most to you and your family.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-hand" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Accident & Health</h3>
+                        <p>An unexpected workplace incident resulted in minor physical injury, requiring immediate first aid and medical evaluation to ensure the employee’s safety and well-being.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-chart-line" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>Future Planning</h3>
+                        <p>Strategic financial products to help you build, protect, and transfer wealth effectively.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Section -->
+    <section class="brand">
+        <div class="container">
+            <h2>Trusted Protection</h2>
+            <p>With years of experience and a commitment to excellence, we've become a trusted name in insurance services.</p>
+            <div class="brand-stats">
+                <div class="stat">
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10K+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Follow Us!</h3>
+                    <p>Stay connected with us for the latest updates and news.</p>
+                    <div class="social-links">
+                        <a href="https://auto-secure-insurance-services.business.site/?utm_source=gmb&utm_medium=referral" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>Email: bhaby.autosecure@ggmail.com</p>
+                    <p>Mobile: 0975 230 5280</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <p>Copyright Auto Secure Insurance Services., Inc. All rights reserved.</p>
+                    <a href="contact.html" class="btn" style="margin-top: 15px;">Contact Us</a>
+                </div>
+            </div>
+<div class="copyright">
+                <p>&copy; 2023 Auto Secure Insurance Services. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
